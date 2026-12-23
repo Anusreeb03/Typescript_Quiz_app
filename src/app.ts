@@ -72,27 +72,17 @@ function updateHighScore(): void {
 
 // Display current question
 function showQuestion(): void {
-
     const q = questions[current];
-
     questionEl.textContent = q.text;
-
     optionsEl.innerHTML = "";
     messageEl.textContent = "";
-
     answered = false;
     nextBtn.disabled = true;
-
     q.options.forEach((opt, i) => {
-
         const btn = document.createElement("button");
-
         btn.textContent = opt;
-
         btn.onclick = () => checkAnswer(i, btn);
-
         optionsEl.appendChild(btn);
-
     });
 }
 
@@ -101,103 +91,64 @@ function checkAnswer(
     chosen: number,
     selectedBtn: HTMLButtonElement
 ): void {
-
     if (answered) return;
-
     answered = true;
-
     const q = questions[current];
-
     const buttons =
         optionsEl.querySelectorAll("button");
-
     buttons.forEach(btn => {
         (btn as HTMLButtonElement).disabled = true;
     });
-
     if (chosen === q.answer) {
-
         score++;
-
         messageEl.textContent = "Correct Answer!";
-
         selectedBtn.style.background = "#bbf7d0";
-
     } else {
-
         messageEl.textContent = "Wrong Answer!";
-
         selectedBtn.style.background = "#fecaca";
-
         const correctBtn =
             buttons[q.answer] as HTMLButtonElement;
-
         correctBtn.style.background = "#bbf7d0";
     }
-
     nextBtn.disabled = false;
 }
-
 // Move to next question
 function nextQuestion(): void {
-
     if (!answered) return;
-
     current++;
-
     if (current < questions.length) {
-
         showQuestion();
-
     } else {
-
         finishQuiz();
     }
 }
-
 // Finish quiz
 function finishQuiz(): void {
-
     saveHighScore(score);
-
     questionEl.textContent = "Quiz Completed!";
-
     optionsEl.innerHTML = "";
-
     messageEl.textContent = "Well done!";
-
     scoreEl.textContent =
         `Your Score: ${score} / ${questions.length}`;
-
     nextBtn.hidden = true;
-
     restartBtn.hidden = false;
-
     updateHighScore();
 }
-
 // Restart quiz
 function restartQuiz(): void {
-
     current = 0;
     score = 0;
     answered = false;
-
     scoreEl.textContent = "";
-
     nextBtn.hidden = false;
     nextBtn.disabled = true;
-
     restartBtn.hidden = true;
-
     showQuestion();
 }
 
 // Button events
 nextBtn.onclick = nextQuestion;
-
 restartBtn.onclick = restartQuiz;
-
 // Initial application
 showQuestion();
 updateHighScore();
